@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: wtalk-n120
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true

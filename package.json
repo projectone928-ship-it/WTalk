@@ -1,0 +1,16 @@
+{
+  "name": "wtalk-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Socket.IO push-to-talk server for WTalk",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,32 +1,27 @@
-# WTalk Socket.IO server
+# WTalk server
 
-This server implements the event contract used by the Android app, including reliable offline-user notifications.
+This is the standalone backend for the Android WTalk client. It uses Socket.IO and supports:
 
-## Offline notification flow
+- password-protected in-memory channels
+- one-speaker-at-a-time push-to-talk floor control
+- low-latency PCM/base64 audio relay
+- online/offline user lists
+- notification registration and queued offline notifications
+- `/health` endpoint for hosting health checks
 
-1. An Android client in the background emits `register_notification` with `channelName`, `password`, and `username`.
-2. The sender emits `notify_user` with `targetUsername`, `senderUsername`, `channelName`, `title`, and `message`.
-3. If the recipient is connected in notification mode, the server emits `offline_notification` immediately.
-4. If the recipient is not connected, the server queues up to 50 messages per username in `data/offline-notifications.json`.
-5. On the recipient's next `register_notification`, queued messages are delivered and removed.
-
-## Run
+## Run locally
 
 ```bash
 npm install
 npm start
 ```
 
-Set `PORT` to change the port. Set `WTALK_STORE` to use another queue file location.
+The default port is `3000`; hosting providers set `PORT` automatically.
 
-## Android endpoint
+## Existing Android URL
 
-Update both `MainActivity.kt` and `WalkieService.kt` from:
+The Android source continues to use `https://wtalk-n120.onrender.com`. It was deliberately not changed. Deploy this server to the service behind that hostname when replacing or repairing the backend.
 
-```text
-https://wtalk-n120.onrender.com
-```
+## Production note
 
-to the deployed server URL, then rebuild the Android app.
-
-The server must be deployed with a persistent disk or external database if queued notifications must survive a server restart. The included JSON store is suitable for a single-instance deployment with persistent storage.
+This implementation stores channels and pending notifications in memory, so a process restart clears them. For multi-instance production deployment, add a shared store/pub-sub layer before scaling horizontally.
